@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightLights Handbook Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3fa;--card:#fff;--ink:#1a1d36;--mute:#5d6080;--line:#d9d9e8;--accent:#b36b00;--accentbg:#ffe9bf;--ok:#17703f;--okbg:#dff5e7;--bad:#a8312f;--badbg:#fbe1e0;--font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#14172b;--card:#1e2243;--ink:#ecebf5;--mute:#a4a7c8;--line:#32376a;--accent:#f2b84b;--accentbg:#3a3320;--ok:#7fdca5;--okbg:#17382a;--bad:#ff9b98;--badbg:#42201f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;font-size:17px}
+main{max-width:720px;margin:0 auto;padding:32px 18px 64px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.intro{color:var(--mute);margin:0 0 28px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px}
+.q h2{font-size:1.1rem;margin:0 0 4px;font-weight:600}
+.tag{font-size:.85rem;color:var(--mute);margin:0 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt.sel{background:var(--accentbg);border-color:var(--accent)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.why{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--accent);background:var(--accentbg);border-radius:6px;font-size:.95rem}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+button{font:inherit;font-weight:600;background:var(--accent);color:#14172b;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#msg{color:var(--bad);font-size:.95rem}
+#score{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:20px;margin:0 0 24px}
+#score strong{font-size:2.4rem;display:block;line-height:1.1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>NightLights Handbook Test</h1>
+<p class="intro">20 questions on song writing, mixing, and the NightLights DAW. Pick one answer for each, then check your score. You will see why each answer is right.</p>
+<div id="score" hidden role="status" tabindex="-1"></div>
+<div id="quiz"></div>
+<div class="bar">
+  <button id="check">Check my answers</button>
+  <button id="again" class="alt" hidden>Try again</button>
+  <span id="msg" role="alert"></span>
+</div>
+</main>
+<script>
+var Q=[
+["Which type of rhyme makes it easier to move from a verse to a bridge (or back)?",["Slant rhyme","Perfect rhyme","A, A, A, A rhyme","No rhyme at all"],0,"Slant (half) rhymes make moving between sections easier than perfect rhymes do.","Writing"],
+["What is housear writing?",["Writing with a beat playing in the background","Freestyling in your head with no beat playing","Listening to a song and feeling its vibe without copying it","Pulling lines from your older songs"],1,"Housear writing is freestyling in your head with no beat or anything else playing.","Writing"],
+["What is introspective (universal) writing?",["Copying the flow of a song you love","Writing only after memorizing a rhyme scheme","Feeling a song's vibe and music without copying its flow or lyrics","Writing with a beat while reusing old lyrics"],2,"You listen and absorb the vibe, but you do not copy the flow, the lyrics, or anything else. It is the hardest method.","Writing"],
+["What should you do with lyrics you wrote that seem bad?",["Delete them right away","Save them, because they may be useful later","Use them only in the final chorus","Give them to another artist"],1,"Never throw away lyrics. Even bad ones can be useful later.","Writing"],
+["How should your hook rhyme structure compare to the rest of the song?",["It should match the verses exactly","It should always be A, B, A, B","It should use a different structure from the rest of the song","Hooks should not rhyme at all"],2,"Your hook should always use a different rhyme structure from the rest of the song.","Writing"],
+["What does a hook create in the listener, according to the handbook?",["The beat break","The listener bond","The slant effect","The ambient mix"],1,"Hooks are catchy, short, and emotionally driven, which creates the psychological effect known as the listener bond.","Writing"],
+["In Universal Writing Structure, how long should the beat intro play before the vocals come in?",["1 to 2 seconds","3 to 5 seconds","6 to 12 seconds","30 to 40 seconds"],2,"Let the beat play for about 6 to 12 seconds so the listener connects with the beat separately from the lyrics.","Writing"],
+["You are stuck on one word in a verse. What is the easiest fix?",["Quit the song for the day","Treat that spot as the end of the verse and start a new one","Repeat the same word three times","Switch to a perfect rhyme in every line"],1,"Often you will finish the next verse and get an idea that fixes the line where you were stumped.","Writing"],
+["What should you do with the final chorus?",["Skip it","Copy the first chorus exactly","Change the lyrics a little from the earlier choruses and treat it as the ending","Replace it with a beat break"],2,"The final chorus changes the lyrics a little and acts as the ending.","Writing"],
+["Which microphone type is used most in studio recording and picks up small background sounds?",["Condenser","Dynamic","Ribbon","Omni-directional"],0,"Condensers give higher quality sound for vocals and instruments, but they pick up small background sounds, so acoustic paneling is suggested.","Mixing"],
+["What compressor ratio does the handbook recommend?",["Set it to 4:1 and never go over 6:1","Set it to 10:1 and never go under 8:1","Always 1:1","Set it as high as it goes"],0,"Set the ratio to 4:1 and never go over 6:1.","Mixing"],
+["Which frequency range is the human ear most sensitive to, and where your voice has its best distinction?",["Lows (below 250 Hz)","Low mids (250 to 500 Hz)","Mids (500 Hz to 2 kHz)","High mids (2 to 4 kHz)"],3,"The ear is most sensitive to the high mids, so focus most of your effort there.","Mixing"],
+["What is the recommended effect order for vocal clarity?",["Compressor, EQ, reverb, de-esser, noise gate","EQ, de-esser, compressor, noise gate, then ambient effects","Noise gate, reverb, EQ, compressor, de-esser","Reverb, delay, EQ, de-esser, compressor"],1,"For clarity: EQ, de-esser, compressor, noise gate, then your colorful or ambient effects. If you use distortion, place it before the gate.","Mixing"],
+["What does a noise gate do?",["Smooths out loud peaks","Blocks sounds that fall below the threshold, such as background noise","Adds echoes to the end of lines","Boosts high frequencies"],1,"A noise gate removes background noise by not allowing sounds below the threshold through.","Mixing"],
+["What does reverb add to whatever it is placed on?",["Raspy texture","Depth and space","A pre-echo that repeats","A fuzzy, aggressive tone"],1,"Reverb gives depth and space. Delay is the one that adds echo.","Mixing"],
+["In the author's BandLab workflow, what do you do first when you bring your files in?",["Add the noise gate","Add bass boost to counter the degrading that happens on export","Export the final file","Delete the vocals"],1,"Click FX and add bass boost right away to counter the degrading that happens when you export.","Mixing"],
+["Where should you always place new effects in the author's BandLab preset?",["Before Studio Reverb","After the Noise Gate","Between the Graphic EQ and the Noise Gate","Anywhere, order does not matter"],2,"Always place new effects between the Graphic EQ and the Noise Gate for the best results.","Mixing"],
+["How should you do audio quality testing on a finished song?",["Listen only on studio monitors","Listen on headphones, a phone, and a speaker such as a car or Bluetooth speaker","Only check the waveform","Ask one friend to listen"],1,"Listen through the whole song on everything you can. Bass carries heavily on some devices, so you may need to reduce it.","Mixing"],
+["In the NightLights DAW, what must you click to load an instrument such as Acid into the piano roll?",["Test","To timeline","Roll","Sample"],2,"You must click Roll on the specific instrument channel to load it into the piano roll grid.","NightLights DAW"],
+["Why does the handbook say to wear wired headphones when recording live in the NightLights DAW?",["So your microphone does not pick up the backing track from your speakers","So the BPM counter works","So the DAW can enter full screen","So the beat exports faster"],0,"Headphones prevent audio bleed, where the microphone picks up the backing track from your speakers.","NightLights DAW"]
+];
+var quiz=document.getElementById("quiz"),msg=document.getElementById("msg"),scoreEl=document.getElementById("score"),checkBtn=document.getElementById("check"),againBtn=document.getElementById("again");
+var order=[];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function build(){
+  quiz.innerHTML="";scoreEl.hidden=true;msg.textContent="";checkBtn.hidden=false;againBtn.hidden=true;
+  order=Q.map(function(q){return shuffle(q[1].map(function(_,i){return i}))});
+  Q.forEach(function(q,n){
+    var f=document.createElement("fieldset");f.className="q";f.style.cssText="margin:0 0 18px;min-width:0";
+    var h='<legend class="sr" style="position:absolute;left:-9999px">Question '+(n+1)+'</legend><p class="tag">Question '+(n+1)+' of '+Q.length+' ('+q[4]+')</p><h2>'+q[0]+'</h2>';
+    order[n].forEach(function(oi,k){h+='<label class="opt"><input type="radio" name="q'+n+'" value="'+oi+'"><span>'+q[1][oi]+'</span></label>'});
+    f.innerHTML=h+'<div class="why" hidden></div>';
+    quiz.appendChild(f);
+  });
+}
+quiz.addEventListener("change",function(e){
+  var f=e.target.closest(".q");if(!f)return;
+  f.querySelectorAll(".opt").forEach(function(o){o.classList.toggle("sel",o.contains(e.target))});
+});
+checkBtn.onclick=function(){
+  var fs=quiz.querySelectorAll(".q"),got=0,blank=0;
+  fs.forEach(function(f,n){if(!f.querySelector("input:checked"))blank++});
+  if(blank){msg.textContent=blank+(blank===1?" question is":" questions are")+" unanswered. Answer them all to check your score.";return}
+  fs.forEach(function(f,n){
+    var pick=+f.querySelector("input:checked").value,right=Q[n][2];
+    if(pick===right)got++;
+    f.querySelectorAll(".opt").forEach(function(o){
+      var v=+o.querySelector("input").value;o.classList.remove("sel");
+      if(v===right)o.classList.add("ok");else if(v===pick)o.classList.add("bad");
+      o.querySelector("input").disabled=true;
+    });
+    var w=f.querySelector(".why");w.hidden=false;
+    w.textContent=(pick===right?"Correct. ":"Not quite. The answer is "+Q[n][1][right]+". ")+Q[n][3];
+  });
+  var pct=Math.round(got/Q.length*100);
+  scoreEl.innerHTML="<strong>"+got+" / "+Q.length+" ("+pct+"%)</strong>"+(pct>=80?"Strong work. You know the handbook.":pct>=60?"Solid start. Review the explanations below for the ones you missed.":"Reread the handbook chapters and try again.");
+  scoreEl.hidden=false;scoreEl.focus();scoreEl.scrollIntoView({behavior:"smooth"});
+  checkBtn.hidden=true;againBtn.hidden=false;msg.textContent="";
+};
+againBtn.onclick=function(){build();window.scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>
